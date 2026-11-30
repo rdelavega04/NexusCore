@@ -9,6 +9,7 @@ import { DialogModule } from 'primeng/dialog';
 import { ButtonModule } from 'primeng/button';
 import { TableLazyLoadEvent } from 'primeng/table';
 import { catchError, debounceTime, distinctUntilChanged, EMPTY, finalize, of, Subject, switchMap, take, takeUntil } from 'rxjs';
+import { expect, test } from 'vitest';
 
 import {
   Customer,
