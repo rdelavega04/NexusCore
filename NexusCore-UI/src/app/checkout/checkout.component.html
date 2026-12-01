@@ -1,0 +1,146 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zara Checkout</title>
+</head>
+
+<body>
+    <header class="top-bar">
+        <div class="top-bar__inner">
+            <a href="/checkout" class="logo-box" aria-label="Home">LOGO</a>
+
+            <nav class="main-nav" aria-label="Primary Navigation">
+                <ul class="nav-list">
+                    <li class="nav-item has-dropdown">
+                        <a href="/apparel" class="nav-link">APPAREL</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/apparel/men">Men's Apparel</a></li>
+                            <li><a href="/apparel/women">Women's Apparel</a></li>
+                            <li><a href="/apparel/kids-baby">Kids &amp; Baby</a></li>
+                            <li><a href="/apparel/shoes-accessories">Shoes &amp; Accessories</a></li>
+                            <li><a href="/apparel/new-arrivals">New Arrivals/Collections</a></li>
+                            <li><a href="/apparel/sales">Special Prices/Sales</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item has-dropdown">
+                        <a href="/account" class="nav-link">USER ACCOUNT</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/account/orders">Order Tracking &amp; History</a></li>
+                            <li><a href="/account/profile">User Profile &amp; Settings</a></li>
+                            <li><a href="/account/wishlist">Wishlist/Favorites</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item has-dropdown">
+                        <a href="/support" class="nav-link">CUSTOMER CARE/SUPPORT</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/support/contact">Customer Service/Contact Us</a></li>
+                            <li><a href="/support/returns">Returns &amp; Exchanges</a></li>
+                            <li><a href="/support/stores">Store Locator</a></li>
+                            <li><a href="/support/about">Store Sustainability/About Us</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item has-dropdown">
+                        <a href="/help" class="nav-link">HELP</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/help/size-fit">Size &amp; Fit Bar</a></li>
+                            <li><a href="/help/filters">Product Filters</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="top-bar__actions">
+                <form class="nav-search" action="/search" method="get" role="search">
+                    <label for="nav-search-input" class="sr-only">Search</label>
+                    <input id="nav-search-input" name="q" type="search" placeholder="Search">
+                </form>
+
+                <a href="/login" class="utility-link">LOG IN</a>
+                <a href="/bag" class="utility-link">BAG</a>
+            </div>
+        </div>
+    </header>
+    <main>
+        <!-- Hero Placeholder Banner -->
+        <section class="hero-box" aria-label="Featured Banner">
+            <div class="hero-box__content">
+                <h1 class="hero-box__title">Season Collection</h1>
+                <p class="hero-box__subtitle">
+                    Discover new arrivals and everyday essentials crafted for comfort and durability.
+                </p>
+            </div>
+        </section>
+
+        <!-- 3-Card Showcase Strip -->
+        <section class="showcase-strip" aria-labelledby="showcase-heading">
+            <div class="container">
+                <h2 id="showcase-heading" class="showcase-strip__heading">Featured Categories</h2>
+                <div class="showcase-grid">
+                    <a href="/apparel/men" class="media-box">
+                        <span>Men's Apparel</span>
+                    </a>
+                    <a href="/apparel/women" class="media-box">
+                        <span>Women's Apparel</span>
+                    </a>
+                    <a href="/apparel/shoes-accessories" class="media-box">
+                        <span>Shoes &amp; Accessories</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4-Column Editorial / Info Section -->
+        <section class="info-columns" aria-label="Store Highlights">
+            <div class="container">
+                <div class="info-grid">
+                    <article class="info-block">
+                        <h3 class="info-block__title">New Arrivals</h3>
+                        <p>Fresh seasonal styles added weekly across all apparel categories.</p>
+                    </article>
+
+                    <article class="info-block">
+                        <h3 class="info-block__title">Size &amp; Fit Guide</h3>
+                        <p>Find your ideal fit using detailed garment measurements and sizing tips.</p>
+                    </article>
+
+                    <article class="info-block">
+                        <h3 class="info-block__title">Easy Returns</h3>
+                        <p>Hassle-free returns and exchanges within 30 days of purchase.</p>
+                    </article>
+
+                    <article class="info-block">
+                        <h3 class="info-block__title">Sustainability</h3>
+                        <p>Committed to responsibly sourced fabrics and low-impact packaging.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4 class="footer-col__heading">Customer Care</h4>
+                    <ul class="footer-links">
+                        <li><a href="/support/about">About Us</a></li>
+                        <li><a href="/support/contact">Contact Us</a></li>
+                        <li><a href="/support">Customer Service</a></li>
+                        <li><a href="/support/stores">Store Locator</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

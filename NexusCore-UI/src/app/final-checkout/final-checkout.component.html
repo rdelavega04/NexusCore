@@ -1,0 +1,556 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zara Checkout</title>
+</head>
+
+<body>
+    <header class="top-bar">
+        <div class="top-bar__inner">
+            <a href="/checkout" class="logo-box" aria-label="Home">LOGO</a>
+
+            <nav class="main-nav" aria-label="Primary Navigation">
+                <ul class="nav-list">
+                    <li class="nav-item has-dropdown">
+                        <a href="/apparel" class="nav-link">APPAREL</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/apparel/men">Men's Apparel</a></li>
+                            <li><a href="/apparel/women">Women's Apparel</a></li>
+                            <li><a href="/apparel/kids-baby">Kids &amp; Baby</a></li>
+                            <li><a href="/apparel/shoes-accessories">Shoes &amp; Accessories</a></li>
+                            <li><a href="/apparel/new-arrivals">New Arrivals/Collections</a></li>
+                            <li><a href="/apparel/sales">Special Prices/Sales</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item has-dropdown">
+                        <a href="/account" class="nav-link">USER ACCOUNT</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/account/orders">Order Tracking &amp; History</a></li>
+                            <li><a href="/account/profile">User Profile &amp; Settings</a></li>
+                            <li><a href="/account/wishlist">Wishlist/Favorites</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item has-dropdown">
+                        <a href="/support" class="nav-link">CUSTOMER CARE/SUPPORT</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/support/contact">Customer Service/Contact Us</a></li>
+                            <li><a href="/support/returns">Returns &amp; Exchanges</a></li>
+                            <li><a href="/support/stores">Store Locator</a></li>
+                            <li><a href="/support/about">Store Sustainability/About Us</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item has-dropdown">
+                        <a href="/help" class="nav-link">HELP</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/help/size-fit">Size &amp; Fit Bar</a></li>
+                            <li><a href="/help/filters">Product Filters</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="top-bar__actions">
+                <form class="nav-search" action="/search" method="get" role="search">
+                    <label for="nav-search-input" class="sr-only">Search</label>
+                    <input id="nav-search-input" name="q" type="search" placeholder="Search">
+                </form>
+
+                <a href="/login" class="utility-link">LOG IN</a>
+                <a href="/bag" class="utility-link">BAG</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="checkout-page">
+        <div class="container">
+            <h1 class="checkout-page__title">CHECKOUT</h1>
+
+            <!-- Step state radios (HTML/CSS driven without JS/Angular) -->
+            <input type="radio" id="step-state-1" name="checkoutStep" class="step-radio" checked>
+            <input type="radio" id="step-state-2" name="checkoutStep" class="step-radio">
+            <input type="radio" id="step-state-3" name="checkoutStep" class="step-radio">
+            <input type="radio" id="step-state-4" name="checkoutStep" class="step-radio">
+            <input type="radio" id="step-state-5" name="checkoutStep" class="step-radio">
+
+            <div class="checkout-layout">
+                <!-- Left Column: Multi-Step Checkout Flow -->
+                <div class="checkout-steps">
+
+                    <!-- STEP 1: Contact Info & Shipping Info -->
+                    <section id="step-shipping" class="checkout-section step-panel--1"
+                        aria-labelledby="contact-heading">
+                        <h2 id="contact-heading" class="checkout-section__title">Contact Info</h2>
+
+                        <form class="checkout-form" action="#step-shipping-method">
+                            <div class="field-group">
+                                <div class="floating-field">
+                                    <label for="checkout-email" class="floating-field__label">Email (Required)</label>
+                                    <input id="checkout-email" name="email" type="email" placeholder="Email (Required)"
+                                        required>
+                                    <span class="field-icon field-icon--invalid" aria-hidden="true">!</span>
+                                    <span class="field-icon field-icon--valid" aria-hidden="true">&#10003;</span>
+                                </div>
+                                <p class="field-error" role="alert">! Email is invalid. Enter a valid email address.</p>
+                            </div>
+
+                            <h2 class="checkout-section__title checkout-section__title--spaced">Shipping Info</h2>
+                            <h3 class="checkout-subsection__title">Ship To Me</h3>
+
+                            <div class="ship-preview">
+                                <div class="ship-preview__box" aria-label="Item Thumbnail Placeholder">
+                                    <span>ITEM</span>
+                                </div>
+                                <span class="ship-preview__price">$79.99</span>
+                            </div>
+
+                            <div class="shipping-form-header">
+                                <button type="reset" class="inline-link-btn">Add New Address</button>
+                            </div>
+
+                            <div class="field-group">
+                                <div class="floating-field">
+                                    <label for="checkout-fullname" class="floating-field__label">Full Name
+                                        (Required)</label>
+                                    <input id="checkout-fullname" name="fullName" type="text"
+                                        pattern="^[A-Za-z]+([ '-][A-Za-z]+)+$" placeholder="Full Name (Required)"
+                                        required>
+                                    <span class="field-icon field-icon--invalid" aria-hidden="true">!</span>
+                                    <span class="field-icon field-icon--valid" aria-hidden="true">&#10003;</span>
+                                </div>
+                                <p class="field-error" role="alert">! Full Name is invalid. First and last name are
+                                    required.</p>
+                            </div>
+
+                            <div class="field-group">
+                                <div class="floating-field">
+                                    <label for="checkout-address" class="floating-field__label">Address
+                                        (Required)</label>
+                                    <input id="checkout-address" name="address" type="text" minlength="3"
+                                        placeholder="Address (Required)" required>
+                                    <span class="field-icon field-icon--invalid" aria-hidden="true">!</span>
+                                    <span class="field-icon field-icon--valid" aria-hidden="true">&#10003;</span>
+                                </div>
+                                <p class="field-error" role="alert">! Address is required.</p>
+                            </div>
+
+                            <details class="apt-details">
+                                <summary class="inline-link-btn">Add Apt #, Suite, Floor (optional)</summary>
+                                <div class="field-group apt-details__field">
+                                    <div class="floating-field">
+                                        <label for="checkout-apt" class="floating-field__label">Apt #, Suite, Floor
+                                            (optional)</label>
+                                        <input id="checkout-apt" name="apt" type="text"
+                                            placeholder="Apt #, Suite, Floor (optional)">
+                                    </div>
+                                </div>
+                            </details>
+
+                            <div class="address-grid-3">
+                                <div class="field-group">
+                                    <div class="floating-field">
+                                        <label for="checkout-city" class="floating-field__label">City (Required)</label>
+                                        <input id="checkout-city" name="city" type="text" minlength="2"
+                                            placeholder="City (Required)" required>
+                                        <span class="field-icon field-icon--invalid" aria-hidden="true">!</span>
+                                        <span class="field-icon field-icon--valid" aria-hidden="true">&#10003;</span>
+                                    </div>
+                                    <p class="field-error" role="alert">! City is required.</p>
+                                </div>
+
+                                <div class="field-group">
+                                    <div class="floating-field floating-field--select">
+                                        <label for="checkout-state" class="floating-field__label">State
+                                            (Required)</label>
+                                        <select id="checkout-state" name="state" required>
+                                            <option class="text-white" value="">Select State</option>
+                                            <option class="text-white" value="AL">AL</option>
+                                            <option class="text-white" value="AK">AK</option>
+                                            <option class="text-white" value="AZ">AZ</option>
+                                            <option class="text-white" value="AR">AR</option>
+                                            <option class="text-white" value="CA">CA</option>
+                                            <option class="text-white" value="CO">CO</option>
+                                            <option class="text-white" value="CT">CT</option>
+                                            <option class="text-white" value="DE">DE</option>
+                                            <option class="text-white" value="FL">FL</option>
+                                            <option class="text-white" value="GA">GA</option>
+                                            <option class="text-white" value="HI">HI</option>
+                                            <option class="text-white" value="ID">ID</option>
+                                            <option class="text-white" value="IL">IL</option>
+                                            <option class="text-white" value="IN">IN</option>
+                                            <option class="text-white" value="IA">IA</option>
+                                            <option class="text-white" value="KS">KS</option>
+                                            <option class="text-white" value="KY">KY</option>
+                                            <option class="text-white" value="LA">LA</option>
+                                            <option class="text-white" value="ME">ME</option>
+                                            <option class="text-white" value="MD">MD</option>
+                                            <option class="text-white" value="MA">MA</option>
+                                            <option class="text-white" value="MI">MI</option>
+                                            <option class="text-white" value="MN">MN</option>
+                                            <option class="text-white" value="MS">MS</option>
+                                            <option class="text-white" value="MO">MO</option>
+                                            <option class="text-white" value="MT">MT</option>
+                                            <option class="text-white" value="NE">NE</option>
+                                            <option class="text-white" value="NV">NV</option>
+                                            <option class="text-white" value="NH">NH</option>
+                                            <option class="text-white" value="NJ">NJ</option>
+                                            <option class="text-white" value="NM">NM</option>
+                                            <option class="text-white" value="NY">NY</option>
+                                            <option class="text-white" value="NC">NC</option>
+                                            <option class="text-white" value="ND">ND</option>
+                                            <option class="text-white" value="OH">OH</option>
+                                            <option class="text-white" value="OK">OK</option>
+                                            <option class="text-white" value="OR">OR</option>
+                                            <option class="text-white" value="PA">PA</option>
+                                            <option class="text-white" value="RI">RI</option>
+                                            <option class="text-white" value="SC">SC</option>
+                                            <option class="text-white" value="SD">SD</option>
+                                            <option class="text-white" value="TN">TN</option>
+                                            <option class="text-white" value="TX">TX</option>
+                                            <option class="text-white" value="UT">UT</option>
+                                            <option class="text-white" value="VT">VT</option>
+                                            <option class="text-white" value="VA">VA</option>
+                                            <option class="text-white" value="WA">WA</option>
+                                            <option class="text-white" value="WV">WV</option>
+                                            <option class="text-white" value="WI">WI</option>
+                                            <option class="text-white" value="WY">WY</option>
+                                        </select>
+                                        <span class="field-icon field-icon--invalid" aria-hidden="true">!</span>
+                                        <span class="field-icon field-icon--valid" aria-hidden="true">&#10003;</span>
+                                    </div>
+                                    <p class="field-error" role="alert">! State is required.</p>
+                                </div>
+
+                                <div class="field-group">
+                                    <div class="floating-field">
+                                        <label for="checkout-zip" class="floating-field__label">Zip Code
+                                            (Required)</label>
+                                        <input id="checkout-zip" name="zip" type="text" inputmode="numeric"
+                                            pattern="^\d{5}(-\d{4})?$" placeholder="Zip Code (Required)" required>
+                                        <span class="field-icon field-icon--invalid" aria-hidden="true">!</span>
+                                        <span class="field-icon field-icon--valid" aria-hidden="true">&#10003;</span>
+                                    </div>
+                                    <p class="field-error" role="alert">! Zip Code is invalid.</p>
+                                </div>
+                            </div>
+
+                            <div class="field-group">
+                                <div class="floating-field">
+                                    <label for="checkout-phone" class="floating-field__label">Phone Number
+                                        (Required)</label>
+                                    <input id="checkout-phone" name="phone" type="tel" inputmode="numeric"
+                                        pattern="^\d{10}$" placeholder="Phone Number (Required)" required>
+                                    <span class="field-icon field-icon--invalid" aria-hidden="true">!</span>
+                                    <span class="field-icon field-icon--valid" aria-hidden="true">&#10003;</span>
+                                </div>
+                                <p class="field-error" role="alert">! Phone Number must be 10 digits with no special
+                                    characters or letters.</p>
+                            </div>
+
+                            <div class="step-action-row">
+                                <label for="step-state-2" class="btn-continue" role="button"
+                                    tabindex="0">CONTINUE</label>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Confirmed Shipping Address Summary (Steps 2–4) -->
+                    <section class="confirmed-block step-panel--2 step-panel--3 step-panel--4"
+                        aria-label="Shipping Address Summary">
+                        <div class="confirmed-block__header">
+                            <h2 class="confirmed-block__title">Shipping Address</h2>
+                            <label for="step-state-1" class="inline-link-btn">Edit</label>
+                        </div>
+                        <p class="confirmed-block__body">
+                            Shipping to entered address
+                            Standard / Selected delivery
+                        </p>
+                    </section>
+
+                    <!-- STEP 2: Shipping Method -->
+                    <section id="step-shipping-method" class="checkout-section step-panel--2"
+                        aria-labelledby="shipping-method-heading">
+                        <h2 id="shipping-method-heading" class="checkout-section__title">Shipping Method</h2>
+
+                        <div class="shipping-methods">
+                            <label class="shipping-method-option">
+                                <input type="radio" id="ship-standard" name="shippingMethod" value="standard" checked>
+                                <span>Standard Ground - $6.99</span>
+                            </label>
+
+                            <label class="shipping-method-option">
+                                <input type="radio" id="ship-two-day" name="shippingMethod" value="twoDay">
+                                <span>2 Business Days - $16.99</span>
+                            </label>
+
+                            <label class="shipping-method-option">
+                                <input type="radio" id="ship-one-day" name="shippingMethod" value="oneDay">
+                                <span>1 Business Day - $21.99</span>
+                            </label>
+                        </div>
+
+                        <div class="step-action-row">
+                            <label for="step-state-3" class="btn-continue" role="button" tabindex="0">CONTINUE</label>
+                        </div>
+                    </section>
+
+                    <!-- Confirmed Shipping Method Summary (Steps 3–4) -->
+                    <section class="confirmed-block step-panel--3 step-panel--4" aria-label="Shipping Method Summary">
+                        <div class="confirmed-block__header">
+                            <h2 class="confirmed-block__title">Shipping Method</h2>
+                            <label for="step-state-2" class="inline-link-btn">Edit</label>
+                        </div>
+                        <p class="confirmed-block__body">Selected shipping method applied</p>
+                    </section>
+
+                    <!-- STEP 3: Payment Method (Rewards Excluded) -->
+                    <section id="step-payment-method" class="checkout-section step-panel--3"
+                        aria-labelledby="payment-method-heading">
+                        <h2 id="payment-method-heading" class="checkout-section__title">Payment Method</h2>
+
+                        <h3 class="checkout-subsection__title">Select Payment Method</h3>
+
+                        <div class="payment-tiles">
+                            <label class="payment-tile">
+                                <input type="radio" name="paymentMethod" value="card" checked>
+                                <span class="payment-tile__box" aria-hidden="true">CARD</span>
+                                <span class="payment-tile__label">Credit Card</span>
+                            </label>
+
+                            <label class="payment-tile">
+                                <input type="radio" name="paymentMethod" value="paypal">
+                                <span class="payment-tile__box" aria-hidden="true">PP</span>
+                                <span class="payment-tile__label">PayPal</span>
+                            </label>
+
+                            <label class="payment-tile">
+                                <input type="radio" name="paymentMethod" value="afterpay">
+                                <span class="payment-tile__box" aria-hidden="true">AP</span>
+                                <span class="payment-tile__label">Afterpay</span>
+                            </label>
+
+                            <label class="payment-tile">
+                                <input type="radio" name="paymentMethod" value="gpay">
+                                <span class="payment-tile__box" aria-hidden="true">G PAY</span>
+                                <span class="payment-tile__label">Google Pay</span>
+                            </label>
+
+                            <label class="payment-tile">
+                                <input type="radio" name="paymentMethod" value="giftcard">
+                                <span class="payment-tile__box" aria-hidden="true">GIFT</span>
+                                <span class="payment-tile__label">Gift Card</span>
+                            </label>
+                        </div>
+
+                        <div class="card-details-form">
+                            <div class="field-group">
+                                <label for="card-number" class="field-label-above">Credit Card Number (Required)</label>
+                                <div class="floating-field">
+                                    <input id="card-number" name="cardNumber" type="text" inputmode="numeric"
+                                        pattern="^\d{13,19}$" placeholder="Credit Card Number (Required)" required>
+                                    <span class="field-icon field-icon--invalid" aria-hidden="true">!</span>
+                                    <span class="field-icon field-icon--valid" aria-hidden="true">&#10003;</span>
+                                </div>
+                                <p class="field-error" role="alert">! Credit Card Number is invalid.</p>
+                            </div>
+
+                            <div class="field-group field-group--half">
+                                <label for="card-expiration" class="field-label-above">Expiration (Required)</label>
+                                <div class="floating-field">
+                                    <input id="card-expiration" name="expiration" type="text" inputmode="numeric"
+                                        pattern="^(0[1-9]|1[0-2])\/\d{2}$" placeholder="MM/YY" required>
+                                    <span class="field-icon field-icon--invalid" aria-hidden="true">!</span>
+                                    <span class="field-icon field-icon--valid" aria-hidden="true">&#10003;</span>
+                                </div>
+                                <p class="field-error" role="alert">! Expiration must be MM/YY.</p>
+                            </div>
+
+                            <div class="field-group">
+                                <label for="card-name" class="field-label-above">Name on Card (Required)</label>
+                                <div class="floating-field">
+                                    <input id="card-name" name="cardName" type="text" minlength="2"
+                                        placeholder="Name on Card (Required)" required>
+                                    <span class="field-icon field-icon--invalid" aria-hidden="true">!</span>
+                                    <span class="field-icon field-icon--valid" aria-hidden="true">&#10003;</span>
+                                </div>
+                                <p class="field-error" role="alert">! Name on Card is required.</p>
+                            </div>
+                        </div>
+
+                        <div class="step-action-row">
+                            <label for="step-state-4" class="btn-continue" role="button" tabindex="0">CONTINUE</label>
+                        </div>
+                    </section>
+
+                    <!-- STEP 4: CVV / Security Code & Billing Address -->
+                    <section id="step-security-code" class="checkout-section step-panel--4"
+                        aria-labelledby="security-code-heading">
+                        <div class="saved-card-row">
+                            <span class="saved-card-badge">CARD</span>
+                            <span class="saved-card-summary">****1442 Expires: 12/29</span>
+                            <label for="step-state-3" class="inline-link-btn">Replace</label>
+                        </div>
+
+                        <div class="field-group field-group--half">
+                            <div class="floating-field">
+                                <label for="checkout-cvv" class="floating-field__label">Security Code (Required)</label>
+                                <input id="checkout-cvv" name="cvv" type="text" inputmode="numeric" pattern="^\d{3,4}$"
+                                    maxlength="4" placeholder="Security Code (Required)" required>
+                                <span class="field-icon field-icon--invalid" aria-hidden="true">!</span>
+                                <span class="field-icon field-icon--valid" aria-hidden="true">&#10003;</span>
+                            </div>
+                            <p class="field-error" role="alert">! Security Code is invalid.</p>
+                        </div>
+
+                        <div class="billing-block">
+                            <h3 id="security-code-heading"
+                                class="checkout-subsection__title checkout-subsection__title--bold">
+                                Billing Address
+                            </h3>
+                            <p class="confirmed-block__body">Same as entered shipping address</p>
+
+                            <div class="billing-actions-row">
+                                <label class="billing-checkbox">
+                                    <input type="checkbox" name="sameAsShipping" checked>
+                                    <span>Same as Shipping Address</span>
+                                </label>
+
+                                <label for="step-state-5" class="btn-continue btn-continue--compact" role="button"
+                                    tabindex="0">
+                                    APPLY
+                                </label>
+                            </div>
+                        </div>
+
+                        <details class="gift-card-row">
+                            <summary class="inline-link-btn">+ Add A Gift Card</summary>
+                            <div class="gift-card-input-wrap">
+                                <input type="text" name="giftCardCode" placeholder="Enter Gift Card Code">
+                                <button type="button" class="btn-secondary-inline">Apply Code</button>
+                            </div>
+                        </details>
+                    </section>
+
+                    <!-- STEP 5: Condensed Order Review -->
+                    <section id="step-condensed-review" class="checkout-section step-panel--5"
+                        aria-labelledby="condensed-review-heading">
+                        <div class="condensed-header">
+                            <h2 id="condensed-review-heading" class="checkout-section__title">Order Review</h2>
+                            <span class="condensed-badge">Ready to Finalize</span>
+                        </div>
+
+                        <div class="condensed-grid">
+                            <div class="condensed-card">
+                                <div class="condensed-card__top">
+                                    <strong>Contact &amp; Shipping</strong>
+                                    <label for="step-state-1" class="inline-link-btn">Edit</label>
+                                </div>
+                                <p>Contact &amp; shipping address confirmed</p>
+                            </div>
+
+                            <div class="condensed-card">
+                                <div class="condensed-card__top">
+                                    <strong>Shipping Method</strong>
+                                    <label for="step-state-2" class="inline-link-btn">Edit</label>
+                                </div>
+                                <p>Delivery speed confirmed</p>
+                            </div>
+
+                            <div class="condensed-card">
+                                <div class="condensed-card__top">
+                                    <strong>Payment &amp; Billing</strong>
+                                    <label for="step-state-3" class="inline-link-btn">Edit</label>
+                                </div>
+                                <p>Card &amp; security code confirmed</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Collapsed Payment Method Bar (Step 1) -->
+                    <div class="collapsed-section-bar step-panel--1">
+                        <span>Payment Method</span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Your Bag & Order Summary -->
+                <aside class="order-sidebar" aria-label="Order Summary">
+                    <section class="bag-preview-box">
+                        <div class="bag-preview-box__header">
+                            <h2 class="sidebar-heading">Your Bag</h2>
+                            <a href="/bag" class="inline-link">Edit</a>
+                            <span class="bag-item-count">1 item</span>
+                        </div>
+
+                        <div class="bag-preview-item">
+                            <div class="bag-preview-item__thumb" aria-label="Product Placeholder">
+                                <span>ITEM</span>
+                            </div>
+
+                            <div class="bag-preview-item__info">
+                                <h3 class="bag-preview-item__name">Classic Bootcut Stretch Denim</h3>
+                                <p class="bag-preview-item__meta">Item #: 14410ABK10133</p>
+                                <p class="bag-preview-item__meta">Quantity: 1</p>
+                                <p class="bag-preview-item__meta">Waist: 31</p>
+                                <p class="bag-preview-item__meta">Inseam: 32</p>
+                                <p class="bag-preview-item__meta">Color: Dark Wash</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="order-summary-box" aria-labelledby="order-summary-heading">
+                        <h2 id="order-summary-heading" class="sidebar-heading sidebar-heading--bordered">Order Summary
+                        </h2>
+
+                        <div class="summary-line">
+                            <span>Subtotal:</span>
+                            <span>$79.99</span>
+                        </div>
+
+                        <div class="summary-line">
+                            <span>Shipping:</span>
+                            <span>$0.00</span>
+                        </div>
+
+                        <div class="summary-line">
+                            <span>Tax:</span>
+                            <span>$0.00</span>
+                        </div>
+
+                        <div class="summary-total-row">
+                            <span>Total:</span>
+                            <span>$79.99</span>
+                        </div>
+
+                        <button href="/thank-you" class="btn-finalize">FINALIZE PURCHASE</button>
+                    </section>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4 class="footer-col__heading">Customer Care</h4>
+                    <ul class="footer-links">
+                        <li><a href="/support/about">About Us</a></li>
+                        <li><a href="/support/contact">Contact Us</a></li>
+                        <li><a href="/support">Customer Service</a></li>
+                        <li><a href="/support/stores">Store Locator</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

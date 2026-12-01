@@ -1,0 +1,136 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zara Checkout</title>
+</head>
+
+<body>
+    <header class="top-bar">
+        <div class="top-bar__inner">
+            <a href="/checkout" class="logo-box" aria-label="Home">LOGO</a>
+
+            <nav class="main-nav" aria-label="Primary Navigation">
+                <ul class="nav-list">
+                    <li class="nav-item has-dropdown">
+                        <a href="/apparel" class="nav-link">APPAREL</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/apparel/men">Men's Apparel</a></li>
+                            <li><a href="/apparel/women">Women's Apparel</a></li>
+                            <li><a href="/apparel/kids-baby">Kids &amp; Baby</a></li>
+                            <li><a href="/apparel/shoes-accessories">Shoes &amp; Accessories</a></li>
+                            <li><a href="/apparel/new-arrivals">New Arrivals/Collections</a></li>
+                            <li><a href="/apparel/sales">Special Prices/Sales</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item has-dropdown">
+                        <a href="/account" class="nav-link">USER ACCOUNT</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/account/orders">Order Tracking &amp; History</a></li>
+                            <li><a href="/account/profile">User Profile &amp; Settings</a></li>
+                            <li><a href="/account/wishlist">Wishlist/Favorites</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item has-dropdown">
+                        <a href="/support" class="nav-link">CUSTOMER CARE/SUPPORT</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/support/contact">Customer Service/Contact Us</a></li>
+                            <li><a href="/support/returns">Returns &amp; Exchanges</a></li>
+                            <li><a href="/support/stores">Store Locator</a></li>
+                            <li><a href="/support/about">Store Sustainability/About Us</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item has-dropdown">
+                        <a href="/help" class="nav-link">HELP</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/help/size-fit">Size &amp; Fit Bar</a></li>
+                            <li><a href="/help/filters">Product Filters</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="top-bar__actions">
+                <form class="nav-search" action="/search" method="get" role="search">
+                    <label for="nav-search-input" class="sr-only">Search</label>
+                    <input id="nav-search-input" name="q" type="search" placeholder="Search">
+                </form>
+
+                <a href="/login" class="utility-link">LOG IN</a>
+                <a href="/bag" class="utility-link">BAG</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="auth-page">
+        <div class="container">
+            <section class="auth-card" aria-labelledby="sign-in-heading">
+                <h1 id="sign-in-heading" class="auth-card__title">SIGN IN</h1>
+
+                <form class="auth-form" action="/login" method="post">
+                    <div class="auth-field">
+                        <label for="signin-email" class="sr-only">Email (Required)</label>
+                        <input id="signin-email" name="email" type="email" placeholder="Email (Required)" required>
+                    </div>
+
+                    <div class="auth-field auth-field--password">
+                        <label for="signin-password" class="sr-only">Password (Required)</label>
+                        <input id="signin-password" name="password" type="password" placeholder="Password (Required)"
+                            required>
+                        <button type="button" class="password-toggle" aria-label="Toggle password visibility"
+                            aria-pressed="false">
+                            &#128065;
+                        </button>
+                    </div>
+
+                    <label class="auth-checkbox">
+                        <input type="checkbox" name="staySignedIn" checked>
+                        <span>
+                            <strong>Stay signed in</strong>
+                            <small class="auth-checkbox__hint">Uncheck if using a public device</small>
+                        </span>
+                    </label>
+
+                    <button href="/final-checkout" class="auth-btn auth-btn--primary">SIGN IN</button>
+
+                    <div class="auth-links">
+                        <a href="/signup" class="auth-link">Sign Up</a>
+                        <a href="/forgot-password" class="auth-link">Forgot Password?</a>
+                    </div>
+
+                    <div class="auth-divider" role="separator" aria-label="or">
+                        <span>or</span>
+                    </div>
+
+                    <a href="/final-checkout" class="auth-btn auth-btn--primary">CHECKOUT AS GUEST</a>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4 class="footer-col__heading">Customer Care</h4>
+                    <ul class="footer-links">
+                        <li><a href="/support/about">About Us</a></li>
+                        <li><a href="/support/contact">Contact Us</a></li>
+                        <li><a href="/support">Customer Service</a></li>
+                        <li><a href="/support/stores">Store Locator</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

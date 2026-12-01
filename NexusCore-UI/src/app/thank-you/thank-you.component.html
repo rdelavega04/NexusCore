@@ -1,0 +1,161 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zara Checkout</title>
+</head>
+
+<body>
+    <header class="top-bar">
+        <div class="top-bar__inner">
+            <a href="/" class="logo-box" aria-label="Home">LOGO</a>
+
+            <nav class="main-nav" aria-label="Primary Navigation">
+                <ul class="nav-list">
+                    <li class="nav-item has-dropdown">
+                        <a href="/apparel" class="nav-link">APPAREL</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/apparel/men">Men's Apparel</a></li>
+                            <li><a href="/apparel/women">Women's Apparel</a></li>
+                            <li><a href="/apparel/kids-baby">Kids &amp; Baby</a></li>
+                            <li><a href="/apparel/shoes-accessories">Shoes &amp; Accessories</a></li>
+                            <li><a href="/apparel/new-arrivals">New Arrivals/Collections</a></li>
+                            <li><a href="/apparel/sales">Special Prices/Sales</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item has-dropdown">
+                        <a href="/account" class="nav-link">USER ACCOUNT</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/account/orders">Order Tracking &amp; History</a></li>
+                            <li><a href="/account/profile">User Profile &amp; Settings</a></li>
+                            <li><a href="/account/wishlist">Wishlist/Favorites</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item has-dropdown">
+                        <a href="/support" class="nav-link">CUSTOMER CARE/SUPPORT</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/support/contact">Customer Service/Contact Us</a></li>
+                            <li><a href="/support/returns">Returns &amp; Exchanges</a></li>
+                            <li><a href="/support/stores">Store Locator</a></li>
+                            <li><a href="/support/about">Store Sustainability/About Us</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item has-dropdown">
+                        <a href="/help" class="nav-link">HELP</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/help/size-fit">Size &amp; Fit Bar</a></li>
+                            <li><a href="/help/filters">Product Filters</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="top-bar__actions">
+                <form class="nav-search" action="/search" method="get" role="search">
+                    <label for="nav-search-input" class="sr-only">Search</label>
+                    <input id="nav-search-input" name="q" type="search" placeholder="Search">
+                </form>
+
+                <a href="/login" class="utility-link">LOG IN</a>
+                <a href="/bag" class="utility-link">BAG</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="thankyou-page">
+        <div class="container">
+            <section class="thankyou-card" aria-labelledby="thankyou-heading">
+                <div class="thankyou-badge" aria-hidden="true">&#10003;</div>
+
+                <h1 id="thankyou-heading" class="thankyou-card__title">THANK YOU FOR YOUR ORDER</h1>
+                <p class="thankyou-card__subtitle">
+                    Your order has been received and is now being prepared. A confirmation receipt has been sent to your
+                    email.
+                </p>
+
+                <div class="thankyou-meta">
+                    <div class="thankyou-meta__item">
+                        <span class="thankyou-meta__label">Order Number</span>
+                        <strong class="thankyou-meta__value">#NC-2026-84920</strong>
+                    </div>
+                    <div class="thankyou-meta__item">
+                        <span class="thankyou-meta__label">Estimated Delivery</span>
+                        <strong class="thankyou-meta__value">3–5 Business Days</strong>
+                    </div>
+                    <div class="thankyou-meta__item">
+                        <span class="thankyou-meta__label">Shipping Method</span>
+                        <strong class="thankyou-meta__value">Standard Ground</strong>
+                    </div>
+                </div>
+
+                <!-- Order Details & Item Summary -->
+                <div class="thankyou-details">
+                    <div class="thankyou-item">
+                        <div class="thankyou-item__thumb" aria-label="Product Placeholder">
+                            <span>ITEM</span>
+                        </div>
+
+                        <div class="thankyou-item__info">
+                            <h2 class="thankyou-item__name">Classic Bootcut Stretch Denim</h2>
+                            <p class="thankyou-item__meta">Item #: 14410ABK10133</p>
+                            <p class="thankyou-item__meta">Quantity: 1 &middot; Waist: 31 &middot; Inseam: 32 &middot;
+                                Color: Dark Wash</p>
+                        </div>
+
+                        <div class="thankyou-item__price">$79.99</div>
+                    </div>
+
+                    <div class="thankyou-totals">
+                        <div class="thankyou-totals__row">
+                            <span>Subtotal:</span>
+                            <span>$79.99</span>
+                        </div>
+                        <div class="thankyou-totals__row">
+                            <span>Shipping:</span>
+                            <span>$6.99</span>
+                        </div>
+                        <div class="thankyou-totals__row">
+                            <span>Tax:</span>
+                            <span>$0.00</span>
+                        </div>
+                        <div class="thankyou-totals__total">
+                            <span>Total Paid:</span>
+                            <span>$86.98</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="thankyou-actions">
+                    <a href="/account/orders" class="thankyou-btn thankyou-btn--secondary">TRACK ORDER</a>
+                    <a href="/" class="thankyou-btn thankyou-btn--primary">CONTINUE SHOPPING</a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4 class="footer-col__heading">Customer Care</h4>
+                    <ul class="footer-links">
+                        <li><a href="/support/about">About Us</a></li>
+                        <li><a href="/support/contact">Contact Us</a></li>
+                        <li><a href="/support">Customer Service</a></li>
+                        <li><a href="/support/stores">Store Locator</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
