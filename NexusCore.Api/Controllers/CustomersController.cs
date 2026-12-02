@@ -109,4 +109,21 @@ public sealed class CustomersController : ControllerBase
             return BadRequest(ex.Message);
         }
     }
+
+    [HttpGet("{id:int}")]
+    [Authorize(Roles = "Admin,Manager,Viewer")]
+    [ProducesResponseType(typeof(CustomerDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    public async Task<ActionResult<CustomerDto>> GetById(int id, CancellationToken cancellationToken = default)
+    {
+        var customer = await _customerService.GetCustomerByIdAsync(id, cancellationToken);
+        if (customer is null)
+        {
+            return NotFound();
+        }
+
+        return Ok(customer);
+    }
 }

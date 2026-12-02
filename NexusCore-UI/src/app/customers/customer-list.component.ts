@@ -7,6 +7,7 @@ import { InputTextModule } from 'primeng/inputtext';
 import { TagModule } from 'primeng/tag';
 import { DialogModule } from 'primeng/dialog';
 import { ButtonModule } from 'primeng/button';
+import { RouterLink } from '@angular/router';
 import { TableLazyLoadEvent } from 'primeng/table';
 import {
   catchError,
@@ -36,6 +37,7 @@ import {
   imports: [
     CommonModule,
     FormsModule,
+    RouterLink,
     TableModule,
     CardModule,
     InputTextModule,

@@ -7,6 +7,7 @@ import { definePreset } from '@primeng/themes';
 import Aura from '@primeng/themes/aura';
 import { HomeComponent } from './home/home.component';
 import { CustomerListComponent } from './customers/customer-list.component';
+import { CustomerDetailComponent } from './customers/customer-detail/customer-detail.component';
 import { CheckoutComponent } from './checkout/checkout.component';
 import { BagComponent } from './bag/bag.component';
 import { SignInComponent } from './sign-in/sign-in.component';
@@ -70,6 +71,11 @@ export const appConfig: ApplicationConfig = {
         canActivate: [permissionGuard('canViewCustomers')],
       },
       {
+        path: 'customers/:id',
+        component: CustomerDetailComponent,
+        canActivate: [permissionGuard('canViewCustomers')],
+      },
+      {
         path: 'checkout',
         component: CheckoutComponent,
         canActivate: [permissionGuard('canCheckout')],
@@ -79,6 +85,16 @@ export const appConfig: ApplicationConfig = {
       { path: 'final-checkout', component: FinalCheckoutComponent },
       { path: 'thank-you', component: ThankYouComponent },
       { path: '**', redirectTo: '' },
+      {
+        path: 'customers',
+        component: CustomerListComponent,
+        canActivate: [permissionGuard('canViewCustomers')],
+      },
+      {
+        path: 'customers/:id',
+        component: CustomerDetailComponent,
+        canActivate: [permissionGuard('canViewCustomers')],
+      },
     ]),
     providePrimeNG({
       theme: {

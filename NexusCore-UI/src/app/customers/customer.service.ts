@@ -83,4 +83,8 @@ export class CustomerService {
     };
     return this.http.post<Customer>(this.baseUrl, body);
   }
+
+  getCustomerById(id: number): Observable<Customer> {
+    return this.http.get<Customer>(`${this.baseUrl}/${id}`);
+  }
 }

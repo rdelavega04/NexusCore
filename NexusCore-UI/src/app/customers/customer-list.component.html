@@ -3,45 +3,21 @@
   <ng-template pTemplate="subtitle">Manage and review enterprise customer database records at scale</ng-template>
 
   <div class="table-toolbar">
-  <span class="p-input-icon-left search">
-    <i class="pi pi-search"></i>
-    <input
-      pInputText
-      type="text"
-      placeholder="Search last name (Indexed)..."
-      [ngModel]="globalFilterValue"
-      (ngModelChange)="onGlobalFilter($event)"
-    />
-  </span>
-  <div class="toolbar-right">
-    <span class="meta">{{ totalRecords }} total records</span>
-    <p-button
-      label="Add customer"
-      icon="pi pi-plus"
-      (onClick)="openAddDialog()"
-      [disabled]="loading"
-    ></p-button>
+    <span class="p-input-icon-left search">
+      <i class="pi pi-search"></i>
+      <input pInputText type="text" placeholder="Search last name (Indexed)..." [ngModel]="globalFilterValue"
+        (ngModelChange)="onGlobalFilter($event)" />
+    </span>
+    <div class="toolbar-right">
+      <span class="meta">{{ totalRecords }} total records</span>
+      <p-button label="Add customer" icon="pi pi-plus" (onClick)="openAddDialog()" [disabled]="loading"></p-button>
+    </div>
   </div>
-</div>
 
-  <p-table
-    #dt
-    [value]="customers"
-    [lazy]="true"
-    (onLazyLoad)="loadData($event)"
-    [paginator]="true"
-    [rows]="pageSize"
-    [totalRecords]="totalRecords"
-    [rowsPerPageOptions]="[20, 40, 100]"
-    [loading]="loading"
-    [scrollable]="true"
-    scrollHeight="480px"
-    dataKey="id"
-    responsiveLayout="scroll"
-    styleClass="customers-table"
-    [sortField]="sortField"
-    [sortOrder]="sortOrder"
-  >
+  <p-table #dt [value]="customers" [lazy]="true" (onLazyLoad)="loadData($event)" [paginator]="true" [rows]="pageSize"
+    [totalRecords]="totalRecords" [rowsPerPageOptions]="[20, 40, 100]" [loading]="loading" [scrollable]="true"
+    scrollHeight="480px" dataKey="id" responsiveLayout="scroll" styleClass="customers-table" [sortField]="sortField"
+    [sortOrder]="sortOrder">
     <ng-template pTemplate="header">
       <tr>
         <th pSortableColumn="customerNumber" [pSortableColumnDisabled]="isSearchMode" style="width: 15%">
@@ -73,7 +49,11 @@
 
     <ng-template pTemplate="body" let-c>
       <tr>
-        <td class="mono">{{ c.customerNumber }}</td>
+        <td class="mono">
+          <a [routerLink]="['/customers', c.id]" class="customer-link">
+            {{ c.customerNumber }}
+          </a>
+        </td>
         <td>
           <div class="name">
             <span class="primary">{{ c.firstName }} {{ c.lastName }}</span>
@@ -83,11 +63,7 @@
         <td>{{ c.email || '—' }}</td>
         <td>{{ c.city || '—' }}</td>
         <td>
-          <p-tag
-            [value]="(c.state || '—')"
-            severity="info"
-            styleClass="state-tag"
-          ></p-tag>
+          <p-tag [value]="(c.state || '—')" severity="info" styleClass="state-tag"></p-tag>
         </td>
         <td class="mono">{{ c.zipcode || '—' }}</td>
       </tr>
@@ -101,27 +77,12 @@
   </p-table>
 </p-card>
 
-<p-dialog
-  header="Add customer"
-  [(visible)]="addDialogVisible"
-  [modal]="true"
-  [style]="{ width: 'min(440px, 100vw)' }"
-  [breakpoints]="{ '576px': '95vw' }"
-  [closable]="!saving"
-  [dismissableMask]="!saving"
-  styleClass="add-customer-dialog"
->
+<p-dialog header="Add customer" [(visible)]="addDialogVisible" [modal]="true" [style]="{ width: 'min(440px, 100vw)' }"
+  [breakpoints]="{ '576px': '95vw' }" [closable]="!saving" [dismissableMask]="!saving" styleClass="add-customer-dialog">
   <div class="add-form">
     <label class="field">
       <span>Name <span class="req">*</span></span>
-      <input
-        pInputText
-        type="text"
-        [(ngModel)]="addForm.name"
-        placeholder="Full name"
-        [disabled]="saving"
-        required
-      />
+      <input pInputText type="text" [(ngModel)]="addForm.name" placeholder="Full name" [disabled]="saving" required />
     </label>
     <label class="field">
       <span>Email <span class="hint">recommended</span></span>
@@ -134,15 +95,8 @@
       </label>
       <label class="field">
         <span>State <span class="hint">recommended</span></span>
-        <input
-          pInputText
-          type="text"
-          [(ngModel)]="addForm.state"
-          maxlength="2"
-          placeholder="e.g. NY"
-          [disabled]="saving"
-          style="text-transform: uppercase"
-        />
+        <input pInputText type="text" [(ngModel)]="addForm.state" maxlength="2" placeholder="e.g. NY"
+          [disabled]="saving" style="text-transform: uppercase" />
       </label>
     </div>
     <label class="field">

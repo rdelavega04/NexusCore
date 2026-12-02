@@ -34,6 +34,7 @@ public sealed class CustomerService
             c.CustomerNumber,
             c.FirstName,
             c.LastName,
+            c.Address,
             c.Email,
             c.City,
             c.State,
@@ -54,6 +55,7 @@ public sealed class CustomerService
             c.CustomerNumber,
             c.FirstName,
             c.LastName,
+            c.Address,
             c.Email,
             c.City,
             c.State,
@@ -91,6 +93,28 @@ public sealed class CustomerService
 
         await _customerRepository.AddAsync(customer, cancellationToken);
         return customer;
+    }
+
+    public async Task<CustomerDto?> GetCustomerByIdAsync(int id, CancellationToken cancellationToken = default)
+    {
+        var customer = await _customerRepository.GetByIdAsync(id, cancellationToken);
+        if (customer is null)
+        {
+            return null;
+        }
+
+        return new CustomerDto
+        (
+            customer.Id,
+            customer.CustomerNumber,
+            customer.FirstName,
+            customer.LastName,
+            customer.Address,
+            customer.Email,
+            customer.City,
+            customer.State,
+            customer.Zipcode
+        );
     }
 
     private static (string FirstName, string LastName) SplitName(string fullName)

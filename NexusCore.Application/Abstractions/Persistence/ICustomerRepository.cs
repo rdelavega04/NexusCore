@@ -13,4 +13,5 @@ public interface ICustomerRepository
     Task<IReadOnlyList<Customer>> GetByLastNameAsync(string lastName, CancellationToken cancellationToken = default);
     Task AddAsync(Customer customer, CancellationToken cancellationToken = default);
     Task<int> GetTotalCountAsync(CancellationToken cancellationToken = default);
+    Task<Customer?> GetByIdAsync(int id, CancellationToken cancellationToken = default);
 }

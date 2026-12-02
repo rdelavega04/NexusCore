@@ -9,6 +9,7 @@ public record CustomerDto(
     string CustomerNumber,
     string FirstName,
     string LastName,
+    string Address,
     string? Email,
     string? City,
     string? State,

@@ -29,7 +29,7 @@ const ROLE_PERMISSIONS: Record<UserRole, RolePermissions> = {
 @Injectable({ providedIn: 'root' })
 export class PermissionService {
   readonly roles: UserRole[] = ['Admin', 'Manager', 'Viewer'];
-  readonly currentRole = signal<UserRole>('Manager');
+  readonly currentRole = signal<UserRole>('Admin');
 
   readonly permissions = computed<RolePermissions>(
     () => ROLE_PERMISSIONS[this.currentRole()]

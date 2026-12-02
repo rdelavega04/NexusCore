@@ -1,0 +1,92 @@
+<div class="customer-detail-page">
+  <p-breadcrumb
+    [model]="breadcrumbItems"
+    [home]="homeItem"
+    styleClass="customer-breadcrumb"
+  ></p-breadcrumb>
+
+  <p-card styleClass="detail-card">
+    <ng-template pTemplate="title">
+      <div class="detail-header">
+        <span>
+          @if (customer) {
+            {{ customer.firstName }} {{ customer.lastName }}
+          } @else {
+            Customer Details
+          }
+        </span>
+        <a routerLink="/customers">
+          <p-button
+            label="Back to Customers"
+            icon="pi pi-arrow-left"
+            severity="secondary"
+            [outlined]="true"
+          ></p-button>
+        </a>
+      </div>
+    </ng-template>
+
+    <ng-template pTemplate="subtitle">
+      @if (customer) {
+        {{ customer.customerNumber }} · ID #{{ customer.id }}
+      } @else {
+        Enterprise customer record
+      }
+    </ng-template>
+
+    @if (loading) {
+      <p class="status-text">Loading customer record...</p>
+    } @else if (notFound || !customer) {
+      <p class="status-text error">Customer record not found.</p>
+    } @else {
+      <dl class="detail-grid">
+        <div class="detail-item">
+          <dt>Customer ID</dt>
+          <dd class="mono">{{ customer.id }}</dd>
+        </div>
+
+        <div class="detail-item">
+          <dt>Customer Number</dt>
+          <dd class="mono">{{ customer.customerNumber }}</dd>
+        </div>
+
+        <div class="detail-item">
+          <dt>First Name</dt>
+          <dd>{{ customer.firstName }}</dd>
+        </div>
+
+        <div class="detail-item">
+          <dt>Last Name</dt>
+          <dd>{{ customer.lastName }}</dd>
+        </div>
+
+        <div class="detail-item">
+          <dt>Email</dt>
+          <dd>{{ customer.email || '—' }}</dd>
+        </div>
+
+        <div class="detail-item detail-item--wide">
+          <dt>Address</dt>
+          <dd>{{ customer.address || '—' }}</dd>
+        </div>
+
+        <div class="detail-item">
+          <dt>City</dt>
+          <dd>{{ customer.city || '—' }}</dd>
+        </div>
+
+        <div class="detail-item">
+          <dt>State</dt>
+          <dd>
+            <p-tag [value]="customer.state || '—'" severity="info"></p-tag>
+          </dd>
+        </div>
+
+        <div class="detail-item">
+          <dt>Zipcode</dt>
+          <dd class="mono">{{ customer.zipcode || '—' }}</dd>
+        </div>
+      </dl>
+    }
+  </p-card>
+</div>

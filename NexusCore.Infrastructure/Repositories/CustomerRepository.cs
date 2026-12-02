@@ -76,4 +76,11 @@ public sealed class CustomerRepository : ICustomerRepository
     {
         return desc ? query.OrderByDescending(keySelector) : query.OrderBy(keySelector);
     }
+
+    public async Task<Customer?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
+    {
+        return await _db.Customers
+            .AsNoTracking()
+            .FirstOrDefaultAsync(c => c.Id == id, cancellationToken);
+    }
 }
