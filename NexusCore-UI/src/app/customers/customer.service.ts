@@ -1,6 +1,7 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, throwError } from 'rxjs';
+import { PermissionService } from '../auth/permission.service';
 
 export interface Customer {
   id: number;
@@ -40,8 +41,8 @@ export interface PaginatedCustomerResult {
 @Injectable({ providedIn: 'root' })
 export class CustomerService {
   private readonly baseUrl = '/api/customers';
-
-  constructor(private readonly http: HttpClient) { }
+  private readonly http = inject(HttpClient);
+  private readonly permissionService = inject(PermissionService);
 
   // Paginated fetch with optional server-side sort
   getCustomersPage(
@@ -69,6 +70,10 @@ export class CustomerService {
   }
 
   createCustomer(payload: CreateCustomerPayload): Observable<Customer> {
+    if (!this.permissionService.permissions().canAddCustomer) {
+      return throwError(() => new Error('Forbidden: current role cannot create customers.'));
+    }
+
     const body = {
       name: payload.name.trim(),
       email: payload.email?.trim() || null,

@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, OnDestroy, ViewChild, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Table, TableModule } from 'primeng/table';
@@ -8,9 +8,20 @@ import { TagModule } from 'primeng/tag';
 import { DialogModule } from 'primeng/dialog';
 import { ButtonModule } from 'primeng/button';
 import { TableLazyLoadEvent } from 'primeng/table';
-import { catchError, debounceTime, distinctUntilChanged, EMPTY, finalize, of, Subject, switchMap, take, takeUntil } from 'rxjs';
-import { expect, test } from 'vitest';
+import {
+  catchError,
+  debounceTime,
+  distinctUntilChanged,
+  EMPTY,
+  finalize,
+  of,
+  Subject,
+  switchMap,
+  take,
+  takeUntil,
+} from 'rxjs';
 
+import { PermissionService } from '../auth/permission.service';
 import {
   Customer,
   CustomerService,
@@ -37,6 +48,8 @@ import {
 })
 export class CustomerListComponent implements OnInit, OnDestroy {
   @ViewChild('dt') dt?: Table;
+
+  protected readonly permissionService = inject(PermissionService);
 
   customers: Customer[] = [];
   loading = false;
@@ -155,6 +168,11 @@ export class CustomerListComponent implements OnInit, OnDestroy {
   }
 
   openAddDialog(): void {
+    if (!this.permissionService.permissions().canAddCustomer) {
+      this.submitError = 'Your current role does not have permission to add customers.';
+      return;
+    }
+
     this.submitError = null;
     this.addForm.name = '';
     this.addForm.email = '';
@@ -165,6 +183,11 @@ export class CustomerListComponent implements OnInit, OnDestroy {
   }
 
   submitAdd(): void {
+    if (!this.permissionService.permissions().canAddCustomer) {
+      this.submitError = 'Your current role does not have permission to add customers.';
+      return;
+    }
+
     const name = this.addForm.name.trim();
     if (!name) {
       this.submitError = 'Name is required.';
@@ -215,6 +238,9 @@ export class CustomerListComponent implements OnInit, OnDestroy {
   }
 
   private extractErrorMessage(err: unknown): string {
+    if (err && typeof err === 'object' && 'status' in err && (err as { status?: unknown }).status === 403) {
+      return 'Forbidden: your current role does not allow creating customers.';
+    }
     if (err && typeof err === 'object' && 'error' in err) {
       const body = (err as { error?: unknown }).error;
       if (typeof body === 'string' && body.trim()) {
@@ -230,6 +256,9 @@ export class CustomerListComponent implements OnInit, OnDestroy {
           return title;
         }
       }
+    }
+    if (err instanceof Error && err.message.trim()) {
+      return err.message;
     }
     return 'Unable to save customer.';
   }

@@ -3,26 +3,26 @@
   <ng-template pTemplate="subtitle">Manage and review enterprise customer database records at scale</ng-template>
 
   <div class="table-toolbar">
-    <span class="p-input-icon-left search">
-      <i class="pi pi-search"></i>
-      <input
-        pInputText
-        type="text"
-        placeholder="Search last name (Indexed)..."
-        [ngModel]="globalFilterValue"
-        (ngModelChange)="onGlobalFilter($event)"
-      />
-    </span>
-    <div class="toolbar-right">
-      <p-button
-        label="Add customer"
-        icon="pi pi-plus"
-        (onClick)="openAddDialog()"
-        [disabled]="loading"
-      ></p-button>
-      <span class="meta">{{ totalRecords }} total records</span>
-    </div>
+  <span class="p-input-icon-left search">
+    <i class="pi pi-search"></i>
+    <input
+      pInputText
+      type="text"
+      placeholder="Search last name (Indexed)..."
+      [ngModel]="globalFilterValue"
+      (ngModelChange)="onGlobalFilter($event)"
+    />
+  </span>
+  <div class="toolbar-right">
+    <span class="meta">{{ totalRecords }} total records</span>
+    <p-button
+      label="Add customer"
+      icon="pi pi-plus"
+      (onClick)="openAddDialog()"
+      [disabled]="loading"
+    ></p-button>
   </div>
+</div>
 
   <p-table
     #dt

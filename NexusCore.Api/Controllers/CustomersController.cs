@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using NexusCore.Api.Models;
 using NexusCore.Application.DTOs;
@@ -9,6 +10,7 @@ namespace NexusCore.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize] // Requires an authenticated user for all endpoints on this controller
 public sealed class CustomersController : ControllerBase
 {
     private readonly CustomerService _customerService;
@@ -22,7 +24,10 @@ public sealed class CustomersController : ControllerBase
     // 1. PAGINATED LIST WITH SERVER-SIDE SORT
     // ==========================================
     [HttpGet]
+    [Authorize(Roles = "Admin,Manager,Viewer")]
     [ProducesResponseType(typeof(PaginatedResponse<CustomerDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<ActionResult<PaginatedResponse<CustomerDto>>> GetPaginated(
         [FromQuery] int skip = 0,
         [FromQuery] int pageSize = 20,
@@ -44,7 +49,6 @@ public sealed class CustomersController : ControllerBase
             sortDescending,
             cancellationToken);
 
-        // 3. Return the combined metadata payload
         var response = new PaginatedResponse<CustomerDto>
         {
             Items = customers,
@@ -58,8 +62,11 @@ public sealed class CustomersController : ControllerBase
     // 2. INDEX-OPTIMIZED LAST NAME SEARCH
     // ==========================================
     [HttpGet("search")]
+    [Authorize(Roles = "Admin,Manager,Viewer")]
     [ProducesResponseType(typeof(IReadOnlyList<CustomerDto>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<ActionResult<IReadOnlyList<CustomerDto>>> SearchByLastName(
         [FromQuery] string lastName,
         CancellationToken cancellationToken = default)
@@ -73,17 +80,15 @@ public sealed class CustomersController : ControllerBase
         return Ok(results);
     }
 
-    //[HttpGet]
-    //[ProducesResponseType(typeof(IReadOnlyList<Customer>), StatusCodes.Status200OK)]
-    //public async Task<ActionResult<IReadOnlyList<Customer>>> GetAll(CancellationToken cancellationToken)
-    //{
-    //    var customers = await _customerService.GetAllCustomersAsync(cancellationToken);
-    //    return Ok(customers);
-    //}
-
+    // ==========================================
+    // 3. CREATE CUSTOMER (ADMIN / MANAGER ONLY)
+    // ==========================================
     [HttpPost]
+    [Authorize(Roles = "Admin,Manager")]
     [ProducesResponseType(typeof(Customer), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<ActionResult<Customer>> Create([FromBody] CreateCustomerRequest request, CancellationToken cancellationToken)
     {
         if (request is null || string.IsNullOrWhiteSpace(request.Name))
@@ -105,4 +110,3 @@ public sealed class CustomersController : ControllerBase
         }
     }
 }
-

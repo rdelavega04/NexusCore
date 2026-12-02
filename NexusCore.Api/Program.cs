@@ -1,4 +1,8 @@
+using System.Security.Claims;
+using System.Text.Encodings.Web;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using NexusCore.Application.Abstractions.Persistence;
 using NexusCore.Application.Services;
 using NexusCore.Infrastructure.Persistence;
@@ -6,15 +10,26 @@ using NexusCore.Infrastructure.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddControllers();
-
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddDbContext<NexusDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// Dev role header scheme (swap for JWT Bearer / Cookie auth when real login is ready)
+builder.Services
+    .AddAuthentication("DevRole")
+    .AddScheme<AuthenticationSchemeOptions, DevRoleAuthenticationHandler>("DevRole", null);
+
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("CanViewCustomers", policy =>
+        policy.RequireRole("Admin", "Manager", "Viewer"));
+
+    options.AddPolicy("CanManageCustomers", policy =>
+        policy.RequireRole("Admin", "Manager"));
+});
 
 builder.Services.AddScoped<INexusDbContext>(sp => sp.GetRequiredService<NexusDbContext>());
 builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
@@ -22,7 +37,6 @@ builder.Services.AddScoped<CustomerService>();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -30,30 +44,43 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseAuthentication();
+app.UseAuthorization();
+
 app.MapControllers();
-
-var summaries = new[]
-{
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
-
-app.MapGet("/weatherforecast", () =>
-{
-    var forecast =  Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
-})
-.WithName("GetWeatherForecast");
 
 app.Run();
 
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
+public sealed class DevRoleAuthenticationHandler : AuthenticationHandler<AuthenticationSchemeOptions>
 {
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
+    public DevRoleAuthenticationHandler(
+        IOptionsMonitor<AuthenticationSchemeOptions> options,
+        ILoggerFactory logger,
+        UrlEncoder encoder)
+        : base(options, logger, encoder)
+    {
+    }
+
+    protected override Task<AuthenticateResult> HandleAuthenticateAsync()
+    {
+        // Defaults to Admin in dev if X-Role header isn't provided; pass X-Role: Viewer to test 403 on POST
+        var role = Request.Headers["X-Role"].FirstOrDefault();
+        if (string.IsNullOrWhiteSpace(role))
+        {
+            role = "Admin";
+        }
+
+        var claims = new[]
+        {
+            new Claim(ClaimTypes.Name, "dev-user"),
+            new Claim(ClaimTypes.Role, role),
+        };
+
+        var identity = new ClaimsIdentity(claims, Scheme.Name);
+        var principal = new ClaimsPrincipal(identity);
+        var ticket = new AuthenticationTicket(principal, Scheme.Name);
+
+        return Task.FromResult(AuthenticateResult.Success(ticket));
+    }
 }
